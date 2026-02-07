@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator</title>
+
+<style>
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.container{
+  background:white;
+  max-width:500px;
+  width:100%;
+  border-radius:25px;
+  padding:35px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  animation:fadeIn 0.8s ease;
+  text-align:center;
+}
+
+h1{
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  color:#777;
+  font-style:italic;
+  margin-bottom:30px;
+}
+
+.section{
+  background:#f8f9ff;
+  padding:25px;
+  border-radius:18px;
+  border:1px solid #e3e6ff;
+}
+
+label{
+  display:block;
+  text-align:left;
+  margin-bottom:6px;
+  font-weight:600;
+  color:#5a67d8;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:2px solid #dfe3ff;
+  outline:none;
+  font-size:16px;
+  margin-bottom:15px;
+  transition:0.3s;
+}
+
+input:focus{
+  border-color:#667eea;
+  box-shadow:0 0 10px rgba(102,126,234,0.3);
+}
+
+button{
+  margin-top:10px;
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  box-shadow:0 6px 15px rgba(102,126,234,0.4);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+.result-box{
+  margin-top:25px;
+  background:linear-gradient(135deg,#e8f5e9,#f1f8e9);
+  border-left:6px solid #4caf50;
+  padding:20px;
+  border-radius:15px;
+  display:none;
+  animation:fadeIn 0.5s ease;
+}
+
+.result{
+  font-size:20px;
+  font-weight:700;
+  color:#2e7d32;
+}
+
+.total{
+  margin-top:10px;
+  font-size:18px;
+  font-weight:600;
+  color:#1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💰 Percentage Calculator</h1>
+  <div class="subtitle">Simple profit / percentage calculator</div>
+
+  <div class="section">
+    <label>Amount of Money</label>
+    <input id="amount" type="number" placeholder="e.g. 100">
+
+    <label>Percentage (%)</label>
+    <input id="percent" type="number" placeholder="e.g. 20">
+
+    <button onclick="calculate()">🧮 Calculate</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="result" id="resultText"></div>
+      <div class="total" id="totalText"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function calculate(){
+  const amount = parseFloat(document.getElementById('amount').value);
+  const percent = parseFloat(document.getElementById('percent').value);
+
+  if(!amount || amount<=0){
+    alert("Enter valid amount");
+    return;
+  }
+  if(!percent || percent<0){
+    alert("Enter valid percentage");
+    return;
+  }
+
+  const result = (amount * percent) / 100;
+  const total = amount + result;
+
+  document.getElementById('resultText').innerText = 
+    `Result: ${result.toFixed(2)} DH`;
+
+  document.getElementById('totalText').innerText = 
+    `Total: ${total.toFixed(2)} DH`;
+
+  document.getElementById('resultBox').style.display='block';
+}
+</script>
+
+</body>
+</html>
